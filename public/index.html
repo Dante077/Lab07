@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фокус — магазин фототехники</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/catalog.js"></script>
+</head>
+<body id="home">
+  <header class="container header">
+    <a class="logo" href="#home" aria-label="Фокус — на главную">
+      <img src="logo.svg" alt="" width="38" height="38">
+      фокус<span>.</span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+    </nav>
+    <button id="open-cart" class="cart-button" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="icons.svg#bag"></use></svg>
+      <span>Корзина</span>
+      <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Магазин фототехники</p>
+        <h1 id="hero-title">Ваш взгляд.<br><span>Ваш кадр.</span></h1>
+        <p class="intro">Камеры, объективы и свет — соберите свой комплект для новых историй.</p>
+        <a class="button" href="#catalog">
+          В каталог
+          <svg aria-hidden="true"><use href="icons.svg#down"></use></svg>
+        </a>
+      </div>
+      <div class="showcase" aria-label="В центре внимания">
+        <div class="rings" aria-hidden="true"></div>
+        <img id="featured-image" src="products/canon-eos-r5.webp" alt="Canon EOS R5">
+        <div class="slides" id="slides" hidden>
+          <button id="prev" class="round" aria-label="Предыдущая модель">
+            <svg aria-hidden="true"><use href="icons.svg#left"></use></svg>
+          </button>
+          <span id="featured-name" aria-live="polite"></span>
+          <button id="next" class="round" aria-label="Следующая модель">
+            <svg aria-hidden="true"><use href="icons.svg#right"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <h2 id="catalog-title">Каталог техники</h2>
+        <span id="result-count" role="status">Загрузка…</span>
+        <button class="reset" id="reset" hidden>
+          <svg aria-hidden="true"><use href="icons.svg#reset"></use></svg>
+          Сбросить
+        </button>
+      </div>
+      <div class="filters" role="search" aria-label="Поиск и фильтры">
+        <div id="categories" role="group" aria-label="Категории"></div>
+        <label class="field">
+          <svg aria-hidden="true"><use href="icons.svg#search"></use></svg>
+          <input id="search" type="search" aria-label="Поиск по названию" placeholder="Поиск по названию">
+        </label>
+        <label class="field">
+          <svg aria-hidden="true"><use href="icons.svg#sort"></use></svg>
+          <select id="sort" aria-label="Сортировка">
+            <option value="default">По умолчанию</option>
+            <option value="price-up">Сначала дешевле</option>
+            <option value="price-down">Сначала дороже</option>
+            <option value="name">По названию</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid" id="product-list"></div>
+      <template id="product-template">
+        <article class="product">
+          <div class="product-photo"><img loading="lazy" alt=""></div>
+          <div class="product-info">
+            <p class="category"></p>
+            <h3></h3>
+            <p class="description"></p>
+            <div class="product-bottom">
+              <strong class="price"></strong>
+              <button class="button add-button">
+                <svg aria-hidden="true"><use href="icons.svg#bag"></use></svg>
+                В корзину
+              </button>
+            </div>
+          </div>
+        </article>
+      </template>
+
+      <p class="empty" id="no-results" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+      <div class="empty" id="load-error" role="alert" hidden>
+        <p>Не удалось загрузить каталог. Проверьте подключение к серверу и базе данных.</p>
+        <button id="retry" class="button">Повторить</button>
+      </div>
+      <noscript>Чтобы посмотреть товары и пользоваться корзиной, включите JavaScript.</noscript>
+    </section>
+
+    <section id="about">
+      <h2>О магазине</h2>
+      <p>В «Фокусе» можно подобрать камеру, объектив и свет для съёмки. Добавьте технику в корзину, чтобы узнать стоимость всего комплекта.</p>
+    </section>
+  </main>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="section-heading">
+      <h2 id="cart-title">Корзина</h2>
+      <button id="close-cart" class="round" aria-label="Закрыть корзину" autofocus>
+        <svg aria-hidden="true"><use href="icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <p id="cart-empty" class="empty">Здесь пока пусто. Добавьте технику из каталога.</p>
+    <ul id="cart-items"></ul>
+    <template id="item-template">
+      <li class="cart-item">
+        <img alt="">
+        <div class="item-info">
+          <h3></h3>
+          <span class="unit-price"></span>
+        </div>
+        <div class="quantity">
+          <button class="minus">−</button>
+          <span></span>
+          <button class="plus">+</button>
+        </div>
+        <strong class="item-sum"></strong>
+        <button class="remove">
+          <svg aria-hidden="true"><use href="icons.svg#trash"></use></svg>
+        </button>
+      </li>
+    </template>
+    <div class="cart-total" aria-live="polite">
+      <span>Итого</span>
+      <strong id="cart-total">0 ₽</strong>
+    </div>
+    <div class="cart-actions">
+      <button id="clear-cart">Очистить корзину</button>
+      <button id="continue" class="button">Продолжить покупки</button>
+    </div>
+  </dialog>
+  <p id="message" role="status"></p>
+
+  <footer class="container footer">
+    <span>© Фокус</span>
+    <a href="#home">Наверх ↑</a>
+  </footer>
+</body>
+</html>

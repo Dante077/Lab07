@@ -1,0 +1,16 @@
+{
+  "name": "fokus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Фокус — каталог фототехники. Лабораторная работа № 7",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

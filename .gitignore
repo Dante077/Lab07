@@ -1,0 +1,15 @@
+# Локальные параметры подключения
+.env
+.env.*
+!.env.example
+
+# Пакеты и журналы
+node_modules/
+*.log
+
+# Локальные настройки редакторов и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
